@@ -1,0 +1,63 @@
+ASSIGNMENT: PL/SQL PACKAGE - LIB_STUDENT
+
+GOAL
+Build a package with 1 procedure and 1 function.
+
+STEP 1: SETUP (run once)CREATE TABLE students (
+  student_id   NUMBER PRIMARY KEY,
+  student_name VARCHAR2(50),
+  marks        NUMBER
+);
+
+INSERT INTO students VALUES (1, 'Ravi', 85);
+INSERT INTO students VALUES (2, 'John', 30);
+COMMIT;
+
+STEP 2: PACKAGE SPECIFICATION (given - just run it)
+
+CREATE OR REPLACE PACKAGE LIB_STUDENT AS
+
+  PROCEDURE add_student (p_student_id IN NUMBER,
+                         p_name       IN VARCHAR2,
+                         p_marks      IN NUMBER);
+
+  FUNCTION get_result (p_student_id IN NUMBER) RETURN VARCHAR2;
+
+END LIB_STUDENT;
+/
+
+STEP 3: WRITE THE PACKAGE BODY (your task)
+
+Start with: CREATE OR REPLACE PACKAGE BODY LIB_STUDENT AS
+End with:   END LIB_STUDENT;
+
+1. add_student
+   Insert a new row into the students table, then COMMIT.
+
+2. get_result
+   Return 'PASS' if marks are 40 or more, otherwise 'FAIL'.
+   If the student does not exist, return 'Student not found'.
+
+HINTS
+ - Use SELECT ... INTO ... to read the marks.
+ - Use EXCEPTION WHEN NO_DATA_FOUND for the "not found" case.
+
+STEP 4: TEST YOUR PACKAGESET SERVEROUTPUT ON;
+BEGIN
+  LIB_STUDENT.add_student(3, 'Meena', 50);       -- run only once
+
+  DBMS_OUTPUT.PUT_LINE(LIB_STUDENT.get_result(1));
+  DBMS_OUTPUT.PUT_LINE(LIB_STUDENT.get_result(2));
+  DBMS_OUTPUT.PUT_LINE(LIB_STUDENT.get_result(3));
+  DBMS_OUTPUT.PUT_LINE(LIB_STUDENT.get_result(99));
+END;
+/
+
+EXPECTED OUTPUT
+PASS
+FAIL
+PASS
+Student not found
+
+https://github.com/ostraining2026/oracle-plsql/blob/main/Package.sql
+https://github.com/ostraining2026/oracle-plsql/blob/main/Package_body.sql
